@@ -5,13 +5,17 @@ theme = "hugo-profile"
 
 [params]
 title = "Alberto D Canaveral"
-description = "Cloud Engineer focused on secure AWS infrastructure, Terraform, IAM, CI/CD, and resilient hybrid environments."
+description = "Alberto D Canaveral’s engineering portfolio, covering AWS infrastructure, secure delivery, and operating cloud and hybrid systems."
 favicon = "/fav.png"
 useBootstrapCDN = false
 mathjax = false
 animate = true
 customCSS = true
 copyright = "Alberto D Canaveral"
+
+[params.workspace]
+github = "https://github.com/acanave"
+repository = "https://github.com/acanave/alberto-cloud-portfolio"
 
 [params.theme]
 defaultTheme = "light"
@@ -112,6 +116,7 @@ companyUrl = "#"
 
 [[params.experience.items.jobs]]
 name = "System Engineer"
+profileSummary = "Operate hybrid infrastructure across Linux, networking, and identity. Diagnose recurring failures and turn fixes into repeatable patching, recovery, and support procedures."
 date = "Oct 2023 - Present"
 content = """
 - Ran hybrid infrastructure across servers, networking, Linux, and identity services with an emphasis on secure, repeatable platform operations.
@@ -128,6 +133,7 @@ companyUrl = "#"
 
 [[params.experience.items.jobs]]
 name = "Cloud Engineer - Independent Contractor"
+profileSummary = "Build reusable AWS infrastructure with Terraform and CloudFormation. Use GitHub Actions, OIDC, and review gates to make infrastructure changes traceable."
 date = "Apr 2023 - Present"
 content = """
 - Built GitHub Actions pipelines to lint, plan, review, and deploy Terraform across multi-account AWS environments.
@@ -143,6 +149,7 @@ companyUrl = "#"
 
 [[params.experience.items.jobs]]
 name = "IT Systems Administrator"
+profileSummary = "Managed identity and endpoints, with a focus on MFA, provisioning, patching, and clear onboarding and recovery procedures."
 date = "Mar 2021 - Apr 2023"
 content = """
 - Administered secure small-business IT across identity, endpoints, and cloud application access with consistent onboarding and offboarding workflows.
@@ -167,6 +174,7 @@ name = "Professional Background"
 
 [[params.education.items]]
 title = "Business Administration Studies"
+formalEducation = true
 date = "2005 - 2006"
 content = """
 Studied business administration and management with an emphasis on operations, communication, and practical decision-making. That foundation still shapes how I think about service delivery, documentation, and business-aligned technical work.
@@ -177,6 +185,7 @@ name = "University of Illinois at Chicago"
 
 [[params.education.items]]
 title = "High School Diploma"
+formalEducation = true
 date = "2000 - 2004"
 content = """
 Activities and achievements included Eagle Scout, National Honors Society, band, debate team, student leadership, and technology club. Those experiences helped build an early foundation in leadership, collaboration, and technical curiosity.
@@ -209,12 +218,12 @@ url = "https://www.credly.com/badges/94c11768-32f6-4772-bb0c-5684810c8d06"
 
 [[params.achievements.items]]
 title = "CompTIA A+"
-content = "CompTIA • Issued Aug 2023 • Credential ID 456592580"
+content = "CompTIA • Issued Aug 2023"
 image = "/images/certs/comptia-a-plus.svg"
 
 [[params.achievements.items]]
 title = "Linux Essentials"
-content = "Linux Professional Institute (LPI) • Issued Oct 2023 • Credential ID LPI000582935"
+content = "Linux Professional Institute (LPI) • Issued Oct 2023"
 image = "/images/certs/linux-essentials.svg"
 url = "https://cs.lpi.org/caf/Xamman/certification/verify/LPI000582935/rdybfh68tf"
 

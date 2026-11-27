@@ -1,0 +1,14 @@
+<ol class="career-list">
+  {{ range .Site.Params.experience.items }}
+    {{ $company := .company }}
+    {{ range .jobs }}
+      <li>
+        <p class="career-period">{{ .date }}</p>
+        <div>
+          <h3>{{ .name }} <span>{{ $company }}</span></h3>
+          <p>{{ .profileSummary }}</p>
+        </div>
+      </li>
+    {{ end }}
+  {{ end }}
+</ol>

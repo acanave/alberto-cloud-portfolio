@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>{{ partial "workspace/head.html" . }}</head>
+<body>
+{{ partial "workspace/masthead.html" . }}
+<main class="shell article" id="main">
+  <article>
+    <header class="article-header">
+      <p class="label">{{ .Params.classification }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="standfirst">{{ .Description }}</p>
+    </header>
+    {{ if .Params.toc }}
+      <details class="case-toc">
+        <summary>In this case study</summary>
+        {{ .TableOfContents }}
+      </details>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+  </article>
+  <a class="text-link" href="{{ .Site.Home.RelPermalink }}#projects">Back to selected work</a>
+</main>
+{{ partial "workspace/footer.html" . }}
+</body>
+</html>

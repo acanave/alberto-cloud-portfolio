@@ -2,10 +2,12 @@
 title = "WorkWindow"
 date = 2026-04-11T10:00:00-05:00
 draft = false
-description = "A local-first planning workspace for scheduling, execution, and workload visibility, with optional Supabase sync."
+description = "A planning workspace built around the time a task actually takes, with local storage and a revision-checked hosted workspace."
 summary = "Local-first planning workspace for scheduling, execution, and workload visibility."
-image = "/images/projects/workwindow-board-overview.png"
+image = "/images/projects/workwindow-current-board.png"
 hideFeaturedImage = true
+layout = "workspace-case"
+classification = "Independent engineering project"
 showInHome = true
 toc = true
 tags = ["React", "Vite", "Local-First", "Kanban", "Calendar", "Supabase", "Dependencies", "Risk"]
@@ -14,68 +16,39 @@ badges = ["React", "Vite", "Local-First", "Kanban", "Calendar", "Supabase"]
 icon = "fab fa-github"
 url = "https://github.com/acanave/WorkWindow"
 +++
-
-WorkWindow is a local-first planning workspace built around cards, due dates, work windows, and connected risk signals. It keeps scheduling, execution, and workload visibility in one place so planning feels clearer and more usable day to day.
-
-The screenshots in this page are generated from a seeded demo workflow so the UI state stays consistent when reviewing the project.
+WorkWindow brings the deadline, the time reserved to do the work, and the current task state into one workflow. For example, a task due Friday can have an hour booked on Wednesday without moving the Friday commitment.
 
 ## Why this matters
 
-![WorkWindow calendar overview](/images/projects/workwindow-calendar-overview.png)
-![WorkWindow board overview](/images/projects/workwindow-board-overview.png)
+The dashboard, calendar, board, and projects views share one workspace. Changes to tasks and bookings show up in the views where they matter. These genuine WorkWindow screenshots use fictional example data.
 
-WorkWindow is useful because it treats planning as a connected workflow, not just a UI surface. The calendar, board, and workload view all support the same execution model, which makes the app easier to reason about and more useful in day-to-day use.
+{{< workspace-image "dashboard" >}}
+
+{{< workspace-image "board" >}}
 
 ## Core capabilities
 
-- Kanban board with Backlog, In Progress, Blocked, and Done lanes.
-- Month calendar with due-date anchors and supporting work windows.
-- Dependency warnings, chain visibility, and cycle badges.
-- Due-date shortfall and overdue risk indicators.
-- Performance panel with burnup, plan coverage, and weekly velocity.
-- JSON import/export and local/cloud mode support.
-- Touch-friendly fallback actions for planning and status changes.
+- Use the dashboard to capture work and see what is booked.
+- Track tasks on the board from backlog through completion.
+- Reserve time on the calendar while keeping the task’s deadline distinct.
+- Review blockers, dependencies, and next actions in the project view.
 
 ## Technical snapshot
 
-- React + Vite frontend with local-first state persistence.
-- Optional Supabase Auth + Postgres sync path.
-- Normalized reducer-driven state with migration scaffolding.
-- Tests across store logic, calendar interactions, and Kanban flows.
-- CI-gated quality checks with automated secret scanning.
+React and Vite provide the application shell. A local build without Supabase settings opens directly into a browser-backed workspace. The Vercel-hosted app uses Supabase email authentication and stores owner-scoped workspaces in Postgres. GitHub Actions runs automated checks, including tests and secret scanning.
 
 ## Optional cloud sync
 
-When no cloud env vars are present, WorkWindow opens in local-first mode. If Supabase is configured, the same planner can sync authenticated state across devices without changing the core product model.
-
-![WorkWindow mode chooser](/images/projects/workwindow-mode-chooser.png)
-
-For setup details, see the README and cloud guide:
-
-- [README](https://github.com/acanave/WorkWindow/blob/main/README.md)
-- [Cloud sync setup](https://github.com/acanave/WorkWindow/blob/main/docs/cloud-setup.md)
+The local build and the hosted app are both available paths. A configured cloud app keeps a device cache for unsynced edits. Its saves are serialized and checked against a workspace revision. A conflict pauses the save so the user can export their local draft and then load the saved workspace. Local evaluation data stays in the browser until the user explicitly exports it.
 
 ## Implementation boundaries
 
-WorkWindow is maintained as a public app repo, so the boundary is simple: keep the repository focused on implementation, docs, and public-safe defaults.
-
-- Include: UI, app logic, tests, docs, schema, migration scripts, and sample data.
-- Exclude: personal secrets, bot tokens, private deployment credentials, personal automation scripts, and exported personal task data.
-- Keep live app data in runtime storage, not in git.
-- Keep `.env.example` as placeholders only, and leave `.env.local` untracked.
-- Never expose service-only keys in Vite environment variables.
-
-Links:
-
-- [GitHub repository](https://github.com/acanave/WorkWindow)
-- [README](https://github.com/acanave/WorkWindow/blob/main/README.md)
+The hosted workspace requires an approved account. The optional OpenClaw assistant is owner-only and scoped to one project. It can draft a proposal, while WorkWindow handles the signed-in review and commits the exact approved change with a receipt.
 
 ## Trust and Policies
 
-- Security policy: [SECURITY.md](https://github.com/acanave/WorkWindow/blob/main/SECURITY.md)
-- Privacy notice: [PRIVACY.md](https://github.com/acanave/WorkWindow/blob/main/PRIVACY.md)
-- Contribution notes: [CONTRIBUTING.md](https://github.com/acanave/WorkWindow/blob/main/CONTRIBUTING.md)
+[Source and setup guide](https://github.com/acanave/WorkWindow) · [Security policy](https://github.com/acanave/WorkWindow/blob/main/SECURITY.md) · [Privacy notice](https://github.com/acanave/WorkWindow/blob/main/PRIVACY.md) · [Contribution notes](https://github.com/acanave/WorkWindow/blob/main/CONTRIBUTING.md)
 
 ## Takeaway
 
-WorkWindow shows that a real planning workflow can stay local-first, add cloud sync later, and still feel fast, understandable, and easy to evaluate.
+The main design choice was to keep the planning workflow coherent across views and preserve a person’s local work when a cloud save conflicts.

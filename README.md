@@ -45,6 +45,10 @@ hugo server -D
 
 3. Open the local URL Hugo prints in the terminal.
 
+The Engineering Workspace homepage is in `layouts/index.html` with shared templates under `layouts/partials/workspace/`. Its styling lives in `assets/css/engineering-workspace.css`. Project case studies are Markdown files in `content/projects/`, and the résumé at `/resume/` uses the same career and credential data as the homepage.
+
+To review the static output locally, run `hugo --minify`. Start `hugo server --bind 127.0.0.1` to review the homepage, project pages, and printable résumé in a browser. Hugo 0.147.9 was used to verify the Engineering Workspace review branch.
+
 ## Deploying on AWS
 
 This portfolio is deployed through AWS Amplify as a static Hugo site.

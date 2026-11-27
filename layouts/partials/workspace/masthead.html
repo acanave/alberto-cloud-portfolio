@@ -1,0 +1,11 @@
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell mast">
+  <a class="identity" href="{{ .Site.Home.RelPermalink }}">{{ .Site.Title }}</a>
+  <nav aria-label="Main">
+    <a href="{{ .Site.Home.RelPermalink }}#ecosystem">Stack</a>
+    <a href="{{ .Site.Home.RelPermalink }}#projects">Work</a>
+    <a href="{{ .Site.Home.RelPermalink }}#experience">Experience</a>
+    {{ with .Site.GetPage "/resume" }}<a href="{{ .RelPermalink }}">Résumé</a>{{ end }}
+    <a href="{{ .Site.Home.RelPermalink }}#contact">Contact</a>
+  </nav>
+</header>

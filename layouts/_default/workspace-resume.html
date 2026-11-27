@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>{{ partial "workspace/head.html" . }}</head>
+<body class="resume">
+{{ partial "workspace/masthead.html" . }}
+<main class="shell article" id="main">
+  <header class="article-header">
+    <p class="label">Résumé · Chicago area</p>
+    <h1>{{ .Site.Title }}</h1>
+    <p class="standfirst">Platform engineering · Cloud infrastructure · DevOps</p>
+    <p>Systems engineering across Linux, identity, and hybrid operations, with hands-on AWS infrastructure, infrastructure as code, and delivery automation.</p>
+    <p class="resume-urls">{{ .Site.Params.workspace.github }} · {{ .Site.Params.footer.socialNetworks.linkedin }}</p>
+    <button type="button" class="print-button" id="print-resume">Print or save as PDF</button>
+  </header>
+  <section class="resume-experience" aria-labelledby="resume-experience-title">
+    <h2 id="resume-experience-title">Experience</h2>
+    {{ partial "workspace/experience.html" . }}
+  </section>
+  {{ partial "workspace/credentials.html" . }}
+</main>
+{{ partial "workspace/footer.html" . }}
+<script>
+document.getElementById('print-resume').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>

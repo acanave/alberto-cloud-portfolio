@@ -1,0 +1,5 @@
+<div class="profile-links" aria-label="Professional links">
+  {{ with .Site.GetPage "/resume" }}<a href="{{ .RelPermalink }}">Résumé</a>{{ end }}
+  <a href="{{ .Site.Params.workspace.github }}">GitHub</a>
+  <a href="{{ .Site.Params.footer.socialNetworks.linkedin }}">LinkedIn</a>
+</div>

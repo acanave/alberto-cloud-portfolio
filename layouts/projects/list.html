@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ .Site.Language.Lang }}">
+<head>{{ partial "workspace/head.html" . }}</head>
+<body>
+{{ partial "workspace/masthead.html" . }}
+<main class="shell article" id="main">
+  <header class="article-header">
+    <h1>Selected work</h1>
+    <p class="standfirst">Systems I build and operate, and labs that help me test engineering decisions.</p>
+  </header>
+  {{ range $classification := slice "Independent engineering project" "Technical lab" }}
+    <section class="project-index">
+      <h2>{{ if eq $classification "Technical lab" }}Technical labs{{ else }}Independent engineering{{ end }}</h2>
+      <ul>
+        {{ range where $.RegularPages "Params.classification" $classification }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><p>{{ .Description }}</p></li>
+        {{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</main>
+{{ partial "workspace/footer.html" . }}
+</body>
+</html>
