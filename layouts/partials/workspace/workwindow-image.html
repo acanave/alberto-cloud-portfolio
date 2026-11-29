@@ -1,4 +1,4 @@
-<figure class="screen{{ with .class }} {{ . }}{{ end }}">
+<figure class="screen">
   <img src="{{ printf "images/projects/workwindow-current-%s.png" .view | relURL }}"
        width="1600" height="980" loading="lazy"
        alt="{{ if eq .view "dashboard" }}WorkWindow dashboard with a weekly calendar and task list{{ else }}WorkWindow board with task lanes and project stacks{{ end }}">

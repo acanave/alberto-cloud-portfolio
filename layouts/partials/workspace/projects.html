@@ -3,90 +3,34 @@
 {{ $hosting := .Site.GetPage "/projects/portfolio-hosting" }}
 {{ $lab := .Site.GetPage "/projects/aws-lambda-access-control-lab" }}
 
-<section class="chapter work" id="workwindow" aria-labelledby="work-title">
-  <header class="chapter-head">
-    <p class="label">Independent engineering project</p>
-    <div><h3 id="work-title">WorkWindow</h3><p class="standfirst">A planning workspace built around the time a task actually takes.</p></div>
-  </header>
-  <div class="workspread">
-    <aside class="margin">
-      <h4>One workspace, four views</h4>
-      <p>The dashboard, calendar, board, and project views share the same workspace state. A deadline can stay fixed while the time reserved for the work moves.</p>
-      <h4>Local and hosted</h4>
-      <p>The React and Vite app can save to the browser. The hosted Vercel workspace uses Supabase Auth and Postgres for approved accounts.</p>
-    </aside>
-    {{ partial "workspace/workwindow-image.html" (dict "view" "dashboard") }}
-    <div class="decision">
-      <p class="label">Persistence</p>
-      <h4>Preserve the draft when a save conflicts.</h4>
-      <p>Cloud saves check the workspace revision before writing. If a newer edit exists, saving pauses so the user can export the local draft before loading the saved workspace.</p>
-      <a class="text-link" href="{{ $workwindow.RelPermalink }}">Read the WorkWindow case study</a>
-    </div>
-    {{ partial "workspace/workwindow-image.html" (dict "view" "board" "class" "secondary") }}
+<article class="featured-work" id="workwindow" aria-labelledby="workwindow-title">
+  <div class="work-copy">
+    <h3 id="workwindow-title">{{ $workwindow.Title }}</h3>
+    <p>I built WorkWindow to plan when work will happen as well as when it’s due. Its dashboard, calendar, and board share one workspace.</p>
+    <p>When two edits conflict, cloud saving pauses so the user can export their local draft before loading the saved version.</p>
+    <a class="text-link" href="{{ $workwindow.RelPermalink }}">Read the WorkWindow case study</a>
   </div>
-  <p class="handoff">WorkWindow also provides the review screen for <a href="#openclaw">task changes proposed by OpenClaw</a>.</p>
-</section>
+  {{ partial "workspace/workwindow-image.html" (dict "view" "dashboard") }}
+</article>
 
-<section class="chapter claw" id="openclaw" aria-labelledby="claw-title">
-  <header class="chapter-head">
-    <p class="label">Independent engineering project</p>
-    <div><h3 id="claw-title">OpenClaw</h3><p class="standfirst">Operating two personal assistants on one AWS platform.</p></div>
-  </header>
-  <div class="claw-spread">
-    <figure class="architecture">
-      <figcaption class="label">WorkWindow task change flow</figcaption>
-      <ol class="steps">
-        <li><b>Telegram</b><span>Request a task change</span></li>
-        <li><b>OpenClaw</b><span>Prepare the exact proposal</span></li>
-        <li class="gate"><b>WorkWindow review</b><span>Owner approves or cancels</span></li>
-        <li><b>Postgres</b><span>Save the approved change and receipt together</span></li>
-      </ol>
-      <p class="diagram-note">If the workspace revision changes first, the assistant must prepare a new proposal.</p>
-    </figure>
-    <div class="claw-notes">
-      <h4>Shared runtime, separate access</h4>
-      <p>A version-pinned Docker gateway runs on Linux and AWS EC2. CloudFormation records the infrastructure, and encrypted storage persists across container replacements. The two Telegram accounts are owner-only and use separately scoped tools.</p>
-      <h4>Build for maintenance</h4>
-      <p>Isolated fixtures exercise changes before release. Backups, rollback steps, and post-change checks give each rollout a recovery path.</p>
-      <a class="text-link" href="{{ $openclaw.RelPermalink }}">Read the OpenClaw case study</a>
-    </div>
+<article class="featured-work text-feature" id="openclaw" aria-labelledby="openclaw-title">
+  <h3 id="openclaw-title">{{ $openclaw.Title }}</h3>
+  <div class="work-copy">
+    <p>I run two personal Telegram assistants on one AWS host. One helps with job research and follow-up. The other proposes changes that I review and approve inside WorkWindow.</p>
+    <p id="job-applying-aid"><strong>Job Applying Aid</strong> shows how the career assistant turns scheduled alerts into a reviewable workflow for drafts and follow-ups.</p>
+    <a class="text-link" id="ecosystem" href="{{ $openclaw.RelPermalink }}">Read the OpenClaw case study</a>
   </div>
-  <section class="automation" id="job-applying-aid" aria-labelledby="job-title">
-    <div>
-      <p class="label">Automation use case</p>
-      <h4 id="job-title">Job Applying Aid</h4>
-      <p>A practical use of the career assistant, from incoming alerts to follow-up.</p>
-    </div>
-    <ol class="automation-steps">
-      <li><strong>Discover</strong><span>A scheduled digest summarizes relevant alerts collected with read-only Gmail access.</span></li>
-      <li><strong>Prepare</strong><span>On request, the assistant researches a listing and saves a tailored résumé draft to Drive for review.</span></li>
-      <li><strong>Follow up</strong><span>Owner-confirmed submissions are logged in Sheets. A separate scheduled check surfaces due actions.</span></li>
-    </ol>
-  </section>
-</section>
+</article>
 
-<section class="chapter compact" id="hosting" aria-labelledby="hosting-title">
-  <header class="chapter-head">
-    <p class="label">Independent engineering project</p>
-    <div><h3 id="hosting-title">This portfolio</h3><p class="standfirst">A static delivery path that is easy to reproduce locally.</p></div>
-  </header>
-  <div class="case-aside">
-    <p>Amplify pulls the production branch from GitHub, builds Hugo, and serves the generated files. Route 53 handles DNS for the custom domain. The site needs no application server or database of its own.</p>
-    <div><h4>Keep URLs stable as the site evolves.</h4><p>Homepage changes can be built locally while the existing case study and assistant policy URLs stay in place.</p><a class="text-link" href="{{ $hosting.RelPermalink }}">Read the hosting case study</a></div>
-  </div>
-</section>
-
-<section class="chapter compact lab" id="lab" aria-labelledby="lab-title">
-  <header class="chapter-head">
-    <p class="label">Technical lab</p>
-    <div><h3 id="lab-title">Where does trust begin?</h3><p class="standfirst">The same Lambda workload, with three different access boundaries.</p></div>
-  </header>
-  <div class="lab-body">
-    <ol class="lab-paths" aria-label="Alternative access paths">
-      <li>Public Function URL</li>
-      <li>Function URL with a handler-side secret check</li>
-      <li>API Gateway with IAM authorization</li>
-    </ol>
-    <div><p>The lab keeps the workload fixed to show what changes when access enforcement moves from the function to the gateway.</p><a class="text-link" href="{{ $lab.RelPermalink }}">Read the Lambda case study</a></div>
-  </div>
-</section>
+<div class="other-work">
+  <article id="hosting" aria-labelledby="hosting-title">
+    <p class="label">Independent project</p>
+    <h3 id="hosting-title"><a href="{{ $hosting.RelPermalink }}">{{ $hosting.Title }}</a></h3>
+    <p>How this Hugo site goes from GitHub source to a published site on AWS, with a local build for review.</p>
+  </article>
+  <article id="lab" aria-labelledby="lab-title">
+    <p class="label">{{ $lab.Params.classification }}</p>
+    <h3 id="lab-title"><a href="{{ $lab.RelPermalink }}">{{ $lab.Title }}</a></h3>
+    <p>Three access patterns for the same Lambda workload show how the choice of entry point changes where access is enforced.</p>
+  </article>
+</div>

@@ -10,6 +10,8 @@ toc = true
 
 I wanted a single environment for two everyday workflows. One assistant helps with job research, résumé preparation, and follow-up. The other helps me plan work and propose task changes in WorkWindow. Sharing a gateway keeps the operational footprint small. Giving each assistant its own tools and credentials keeps their responsibilities clear.
 
+{{< assistant-architecture >}}
+
 ## AWS infrastructure and runtime
 
 A Linux EC2 host runs a version-pinned OpenClaw image in Docker. Persistent encrypted storage holds the gateway’s operational state across container replacements. CloudFormation records the infrastructure. The container runs as a non-root user with a read-only root filesystem and a memory limit. The gateway listens on loopback. Administrative maintenance uses temporary AWS credentials and an MFA-gated role.

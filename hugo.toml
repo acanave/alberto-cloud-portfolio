@@ -5,7 +5,7 @@ theme = "hugo-profile"
 
 [params]
 title = "Alberto D Canaveral"
-description = "Alberto D Canaveral’s engineering portfolio, covering AWS infrastructure, secure delivery, and operating cloud and hybrid systems."
+description = "Professional portfolio of Alberto D Canaveral, with experience in AWS infrastructure, delivery automation, and hybrid systems operations."
 favicon = "/fav.png"
 useBootstrapCDN = false
 mathjax = false
@@ -116,7 +116,7 @@ companyUrl = "#"
 
 [[params.experience.items.jobs]]
 name = "System Engineer"
-profileSummary = "Operate hybrid infrastructure across Linux, networking, and identity. Diagnose recurring failures and turn fixes into repeatable patching, recovery, and support procedures."
+profileSummary = "Operate hybrid infrastructure across Linux, networking, and identity. Investigate recurring incidents, lead controlled migrations and remediation, and document patching, recovery, and support procedures."
 date = "Oct 2023 - Present"
 content = """
 - Ran hybrid infrastructure across servers, networking, Linux, and identity services with an emphasis on secure, repeatable platform operations.
@@ -133,7 +133,7 @@ companyUrl = "#"
 
 [[params.experience.items.jobs]]
 name = "Cloud Engineer - Independent Contractor"
-profileSummary = "Build reusable AWS infrastructure with Terraform and CloudFormation. Use GitHub Actions, OIDC, and review gates to make infrastructure changes traceable."
+profileSummary = "Build reusable AWS infrastructure for networking, compute, and access. Set up GitHub Actions workflows for Terraform with short-lived AWS access through OIDC, and automate account setup with CloudFormation and Control Tower."
 date = "Apr 2023 - Present"
 content = """
 - Built GitHub Actions pipelines to lint, plan, review, and deploy Terraform across multi-account AWS environments.
@@ -149,7 +149,7 @@ companyUrl = "#"
 
 [[params.experience.items.jobs]]
 name = "IT Systems Administrator"
-profileSummary = "Managed identity and endpoints, with a focus on MFA, provisioning, patching, and clear onboarding and recovery procedures."
+profileSummary = "Managed identity, endpoints, and cloud access for a small business. Standardized onboarding and offboarding, applied MFA and patching baselines, and wrote recovery runbooks."
 date = "Mar 2021 - Apr 2023"
 content = """
 - Administered secure small-business IT across identity, endpoints, and cloud application access with consistent onboarding and offboarding workflows.
