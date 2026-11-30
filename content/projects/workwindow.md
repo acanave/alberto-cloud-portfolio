@@ -2,7 +2,7 @@
 title = "WorkWindow"
 date = 2026-04-11T10:00:00-05:00
 draft = false
-description = "A planning workspace built around the time a task actually takes, with local storage and a revision-checked hosted workspace."
+description = "A planning app I built to see when work is due, when I have time to do it, and what’s still in progress."
 summary = "Local-first planning workspace for scheduling, execution, and workload visibility."
 image = "/images/projects/workwindow-current-board.png"
 hideFeaturedImage = true
@@ -15,40 +15,48 @@ badges = ["React", "Vite", "Local-First", "Kanban", "Calendar", "Supabase"]
 [[links]]
 icon = "fab fa-github"
 url = "https://github.com/acanave/WorkWindow"
+[caseStudy]
+kind = "Personal tool · Planning application"
+related = "/projects/openclaw"
+[[caseStudy.facts]]
+label = "Application"
+value = "React · Vite"
+[[caseStudy.facts]]
+label = "Hosted workspace"
+value = "Vercel · Supabase · Postgres"
+[[caseStudy.facts]]
+label = "Delivery checks"
+value = "GitHub Actions · Browser checks · Gitleaks"
 +++
-WorkWindow brings the deadline, the time reserved to do the work, and the current task state into one workflow. For example, a task due Friday can have an hour booked on Wednesday without moving the Friday commitment.
+## A deadline and time to do the work {#why-this-matters}
 
-## Why this matters
+I built WorkWindow to give tasks a deadline, an estimate, and a place on my calendar.
 
-The dashboard, calendar, board, and projects views share one workspace. Changes to tasks and bookings show up in the views where they matter. These genuine WorkWindow screenshots use fictional example data.
+{{< workwindow-planning-example >}}
 
-{{< workspace-image "dashboard" >}}
+## One workspace, four views {#core-capabilities}
 
-{{< workspace-image "board" >}}
+Open any screenshot for a closer look. All examples use fictional data.
 
-## Core capabilities
+{{< workwindow-case-gallery >}}
 
-- Use the dashboard to capture work and see what is booked.
-- Track tasks on the board from backlog through completion.
-- Reserve time on the calendar while keeping the task’s deadline distinct.
-- Review blockers, dependencies, and next actions in the project view.
+## How it’s built {#technical-snapshot}
 
-## Technical snapshot
+**Local evaluation** saves to the browser. **Hosted WorkWindow** requires an approved account, uses Supabase email sign-in, and stores each user’s workspace in Postgres. Both run the same React and Vite interface.
 
-React and Vite provide the application shell. A local build without Supabase settings opens directly into a browser-backed workspace. The Vercel-hosted app uses Supabase email authentication and stores owner-scoped workspaces in Postgres. GitHub Actions runs automated checks, including tests and secret scanning.
+## What happens when saves conflict {#optional-cloud-sync}
 
-## Optional cloud sync
+{{< workwindow-save-flow >}}
 
-The local build and the hosted app are both available paths. A configured cloud app keeps a device cache for unsynced edits. Its saves are serialized and checked against a workspace revision. A conflict pauses the save so the user can export their local draft and then load the saved workspace. Local evaluation data stays in the browser until the user explicitly exports it.
+## A person approves task changes {#implementation-boundaries}
 
-## Implementation boundaries
+For one authorized project, the [optional OpenClaw assistant]({{< relref "openclaw.md#workwindow-assistant" >}}) drafts a change. I review the exact proposal in WorkWindow. Approval saves the task change and its receipt together.
 
-The hosted workspace requires an approved account. The optional OpenClaw assistant is owner-only and scoped to one project. It can draft a proposal, while WorkWindow handles the signed-in review and commits the exact approved change with a receipt.
+## What I verified {#takeaway}
 
-## Trust and Policies
+- **CI.** GitHub Actions runs unit, browser, and automated accessibility checks, plus Gitleaks secret scanning.
+- **Hosted release.** I checked sign-in, task edits, calendar display, and persistence after a reload. [October 25 release verification](https://github.com/acanave/WorkWindow/blob/main/docs/REDESIGNED-RELEASE.md#release-verification)
 
-[Source and setup guide](https://github.com/acanave/WorkWindow) · [Security policy](https://github.com/acanave/WorkWindow/blob/main/SECURITY.md) · [Privacy notice](https://github.com/acanave/WorkWindow/blob/main/PRIVACY.md) · [Contribution notes](https://github.com/acanave/WorkWindow/blob/main/CONTRIBUTING.md)
+## Source and policies {#trust-and-policies}
 
-## Takeaway
-
-The main design choice was to keep the planning workflow coherent across views and preserve a person’s local work when a cloud save conflicts.
+[GitHub repository](https://github.com/acanave/WorkWindow) · [Security policy](https://github.com/acanave/WorkWindow/blob/main/SECURITY.md) · [Privacy notice](https://github.com/acanave/WorkWindow/blob/main/PRIVACY.md) · [Contribution notes](https://github.com/acanave/WorkWindow/blob/main/CONTRIBUTING.md)

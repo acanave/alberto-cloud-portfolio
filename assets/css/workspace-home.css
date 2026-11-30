@@ -1,0 +1,397 @@
+.hero-review-page {
+  --home-gold: #dab481;
+  --home-silver: #abb4bc;
+  --home-cyan: #90c6ca;
+  --home-line: #39484f;
+  --home-panel: #121d24;
+  --muted: #bec6cb;
+}
+
+.home-content .chapter,
+.hero-review-page .closing {
+  border-color: var(--home-line);
+}
+
+.home-content h2 {
+  color: var(--ink);
+  font: 680 clamp(2rem, 4.8vw, 4.45rem)/1.04 "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.home-content h2 em {
+  color: var(--home-gold);
+  font-style: normal;
+  font-weight: 530;
+}
+
+.home-content .text-link,
+.hero-review-page .profile-links {
+  color: var(--home-cyan);
+}
+
+.home-about,
+.home-career {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 1.15rem 6%;
+  align-items: start;
+}
+
+.home-about {
+  align-items: center;
+  padding-block: clamp(2rem, 4.3vw, 3.6rem);
+}
+
+.home-about h2 {
+  font-size: clamp(1.85rem, 3.7vw, 3.3rem);
+}
+
+.home-about p {
+  max-width: 63ch;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.48vw, 1.16rem);
+}
+
+.home-about-copy p + p {
+  margin-top: .85em;
+}
+
+.home-section-head {
+  margin-block-end: clamp(1.3rem, 3vw, 2.3rem);
+}
+
+.home-section-head > p {
+  margin-block-start: .55rem;
+  color: var(--muted);
+  max-width: 55ch;
+}
+
+.home-release-map {
+  border: 1px solid var(--home-line);
+  background:
+    linear-gradient(#86adb315 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, #86adb315 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(115deg, #101920, #0c1318 75%);
+}
+
+.home-release {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  gap: .6rem clamp(1rem, 3vw, 2.5rem);
+  align-items: start;
+  padding: clamp(.85rem, 2.4vw, 1.75rem);
+}
+
+.home-release + .home-release {
+  border-top: 1px solid var(--home-line);
+}
+
+.home-release h3 {
+  margin: 0;
+}
+
+.home-release h3 a {
+  color: var(--home-gold);
+}
+
+.home-release-heading {
+  grid-row: span 2;
+}
+
+.home-release-heading > p,
+.home-release-note {
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.home-release-heading > p {
+  margin-top: .35rem;
+}
+
+.home-release-note {
+  grid-column: 2;
+}
+
+.home-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(.55rem, 1.4vw, 1.15rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-flow li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: .42rem .25rem;
+  border: 1px solid #5a7a81;
+  background: var(--home-panel);
+  color: var(--home-cyan);
+  text-align: center;
+  font-size: .9rem;
+  line-height: 1.3;
+}
+
+.home-flow li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  width: clamp(.55rem, 1.4vw, 1.15rem);
+  border-top: 1px solid #6b9299;
+}
+
+.home-technology {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  align-items: start;
+  gap: 0 6%;
+}
+
+.home-tech-list {
+  border-top: 1px solid var(--home-line);
+}
+
+.home-tech-list details {
+  border-bottom: 1px solid var(--home-line);
+}
+
+.home-tech-list summary {
+  cursor: pointer;
+  padding: .86rem .35rem .86rem .55rem;
+  font-weight: 680;
+}
+
+.home-tech-list summary::marker {
+  color: var(--home-gold);
+}
+
+.home-tech-list summary:hover {
+  color: var(--home-gold);
+}
+
+.home-tech-list summary:focus-visible {
+  outline: 3px solid var(--home-cyan);
+  outline-offset: 2px;
+}
+
+.home-tech-list ul {
+  margin: 0;
+  padding: .1rem .6rem 1rem 1.65rem;
+}
+
+.home-tech-list li + li {
+  margin-top: .65rem;
+}
+
+.home-tech-list a,
+.home-secondary a,
+.home-map-branches a {
+  color: var(--home-cyan);
+  font-weight: 650;
+}
+
+.home-tech-list li span,
+.home-map-branches span,
+.home-map-gateway span {
+  display: block;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.home-flagship {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  align-items: center;
+  gap: 1.5rem 6%;
+  border-top: 1px solid var(--home-line);
+  padding-block: clamp(1.4rem, 3.7vw, 3.25rem);
+  scroll-margin-top: 1rem;
+}
+
+.home-flagship-platform {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.home-flagship-platform figure {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.home-feature-copy .label,
+.hero-review-page .closing .label {
+  color: var(--home-gold);
+}
+
+.home-tools-title {
+  margin-bottom: .9rem;
+  color: var(--muted);
+}
+
+.home-feature-copy h4 {
+  margin-block: .4rem .65rem;
+  font: 690 clamp(1.8rem, 4vw, 3.45rem)/1.08 "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: -.047em;
+}
+
+.home-feature-copy > p:not(.label),
+.home-secondary p {
+  max-width: 53ch;
+  color: var(--muted);
+}
+
+.home-project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  list-style: none;
+  padding: 0;
+  margin: .9rem 0 0;
+  color: var(--home-cyan);
+  font-size: .875rem;
+}
+
+.home-project-stack li {
+  padding: .13rem .45rem;
+  border: 1px solid #48646a;
+  background: var(--home-panel);
+}
+
+.home-flagship .screen,
+.home-assistant-map {
+  border: 1px solid var(--home-line);
+  background: var(--home-panel);
+}
+
+.home-assistant-map {
+  min-width: 0;
+  padding: clamp(.8rem, 2vw, 1.5rem);
+  background:
+    radial-gradient(ellipse at 50% 0%, #2440458f, transparent 78%),
+    var(--home-panel);
+}
+
+.home-assistant-map figcaption {
+  color: var(--home-gold);
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.home-map-gateway {
+  position: relative;
+  width: fit-content;
+  margin: .8rem auto 1.65rem;
+  padding: .4rem .8rem;
+  border: 1px solid #78969a;
+  background: #17272f;
+  text-align: center;
+}
+
+.home-map-gateway::after {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: .9rem;
+  border-left: 1px solid #78969a;
+  content: "";
+}
+
+.home-map-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .6rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.home-map-branches::before {
+  position: absolute;
+  top: -.75rem;
+  right: 25%;
+  left: 25%;
+  border-top: 1px solid #78969a;
+  content: "";
+}
+
+.home-map-branches li {
+  position: relative;
+  padding: .55rem;
+  border: 1px solid #78969a;
+  background: #142128;
+  text-align: center;
+}
+
+.home-map-branches li::before {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: .75rem;
+  border-left: 1px solid #78969a;
+  content: "";
+}
+
+.home-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 6%;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--home-line);
+}
+
+.home-secondary p + p {
+  margin-top: .75rem;
+}
+
+.home-content .career-period {
+  color: var(--home-gold);
+}
+
+.home-content .career-list h3 span {
+  color: var(--home-cyan);
+}
+
+.home-content .credentials h2 {
+  font-size: clamp(1.75rem, 3vw, 2.7rem);
+}
+
+.hero-review-page .closing {
+  padding-block: 2rem 3rem;
+}
+
+@media (max-width: 850px) {
+  .home-about,
+  .home-career,
+  .home-technology {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 730px) {
+  .home-flagship,
+  .home-secondary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-flagship-platform figure {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .home-release {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+  }
+
+  .home-release-heading {
+    grid-row: auto;
+  }
+
+  .home-release-note {
+    grid-column: auto;
+  }
+}

@@ -1,6 +1,12 @@
+{{ $src := printf "images/projects/workwindow-current-%s.png" .view | relURL }}
+{{ $alt := .alt | default (cond (eq .view "dashboard") "WorkWindow dashboard with a weekly calendar and task list" "WorkWindow board with task lanes and project stacks") }}
 <figure class="screen">
-  <img src="{{ printf "images/projects/workwindow-current-%s.png" .view | relURL }}"
-       width="1600" height="980" loading="lazy"
-       alt="{{ if eq .view "dashboard" }}WorkWindow dashboard with a weekly calendar and task list{{ else }}WorkWindow board with task lanes and project stacks{{ end }}">
-  <figcaption>WorkWindow {{ .view }} <span>Fictional example data</span></figcaption>
+  {{ if .caption }}<a href="{{ $src }}" aria-label="View full-size WorkWindow {{ .view }} screenshot">{{ end }}
+    <img src="{{ $src }}" width="1600" height="980" loading="lazy" alt="{{ $alt }}">
+  {{ if .caption }}</a>{{ end }}
+  {{ with .caption }}
+    <figcaption>{{ . }}</figcaption>
+  {{ else }}
+    <figcaption>WorkWindow {{ .view }} <span>Fictional example data</span></figcaption>
+  {{ end }}
 </figure>

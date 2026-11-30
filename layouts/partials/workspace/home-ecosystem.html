@@ -1,0 +1,88 @@
+{{ $workwindow := .Site.GetPage "/projects/workwindow" }}
+{{ $openclaw := .Site.GetPage "/projects/openclaw" }}
+{{ $hosting := .Site.GetPage "/projects/portfolio-hosting" }}
+{{ $lab := .Site.GetPage "/projects/aws-lambda-access-control-lab" }}
+
+<section class="chapter home-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+  <header class="home-section-head">
+    <h2 id="ecosystem-title">Engineering <em>ecosystem</em></h2>
+    <p>How I check and ship changes for three different systems.</p>
+  </header>
+
+  <div class="home-release-map">
+    <article class="home-release">
+      <div class="home-release-heading">
+        <h3><a href="{{ $workwindow.RelPermalink }}">WorkWindow</a></h3>
+        <p>A planner for booking time and keeping track of tasks and deadlines.</p>
+      </div>
+      <ol class="home-flow" role="list" aria-label="WorkWindow delivery">
+        <li>GitHub Actions CI</li>
+        <li>Vercel</li>
+        <li>React app</li>
+      </ol>
+      <p class="home-release-note">GitHub Actions runs automated checks. Vercel builds and deploys the web app.</p>
+    </article>
+    <article class="home-release">
+      <div class="home-release-heading">
+        <h3><a href="{{ $openclaw.RelPermalink }}">OpenClaw on AWS</a></h3>
+        <p>A private home for two Telegram assistants that help me plan work and manage my job search.</p>
+      </div>
+      <ol class="home-flow" role="list" aria-label="OpenClaw release">
+        <li>Pinned Docker image</li>
+        <li>Reviewed host update</li>
+        <li>Docker on EC2</li>
+      </ol>
+      <p class="home-release-note">CloudFormation describes the AWS infrastructure. I review and apply gateway updates through the host maintenance process.</p>
+    </article>
+    <article class="home-release">
+      <div class="home-release-heading">
+        <h3><a href="{{ $hosting.RelPermalink }}">Portfolio site</a></h3>
+        <p>This website, built with Hugo and served through AWS Amplify.</p>
+      </div>
+      <ol class="home-flow" role="list" aria-label="Portfolio delivery">
+        <li>GitHub</li>
+        <li>Amplify CI/CD</li>
+        <li>Static site</li>
+      </ol>
+      <p class="home-release-note">Amplify rebuilds and publishes the static site when the production branch changes. Route 53 resolves the custom domain.</p>
+    </article>
+  </div>
+</section>
+
+<section class="chapter home-technology" id="technology" aria-labelledby="technology-title">
+  <header class="home-section-head">
+    <h2 id="technology-title">Technology <em>in practice</em></h2>
+    <p>Explore the stack by discipline and see where each tool fits.</p>
+  </header>
+  <div class="home-tech-list">
+    <details open>
+      <summary>Cloud &amp; systems operations</summary>
+      <ul>
+        <li><a href="{{ $openclaw.RelPermalink }}#aws-infrastructure-and-runtime">EC2, CloudFormation, Linux &amp; Docker</a><span>Provision the host and run the OpenClaw gateway.</span></li>
+        <li><a href="{{ $openclaw.RelPermalink }}#maintenance-and-release">IAM &amp; MFA</a><span>Control administrative access during host maintenance.</span></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Application development &amp; data</summary>
+      <ul>
+        <li><a href="{{ $workwindow.RelPermalink }}#technical-snapshot">React, Vite &amp; Vercel</a><span>Build and host the planning workspace.</span></li>
+        <li><a href="{{ $workwindow.RelPermalink }}#optional-cloud-sync">Supabase &amp; Postgres</a><span>Authenticate users and check workspace revisions before saving.</span></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Delivery &amp; workflow automation</summary>
+      <ul>
+        <li><a href="{{ $workwindow.RelPermalink }}#technical-snapshot">GitHub Actions</a><span>Run automated checks for WorkWindow.</span></li>
+        <li><a href="{{ $openclaw.RelPermalink }}#job-applying-aid">Telegram &amp; Google Workspace</a><span>Review alerts and drafts and track confirmed applications.</span></li>
+        <li><a href="{{ $hosting.RelPermalink }}#source-to-site">Hugo, Amplify &amp; Route 53</a><span>Build, serve, and route this static portfolio.</span></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Technical labs</summary>
+      <ul>
+        <li><a href="{{ $lab.RelPermalink }}#architecture-progression">Lambda, API Gateway &amp; IAM</a><span>Compare where access controls are enforced.</span></li>
+        <li><a href="#terraform-scaffold">Terraform, ECS Fargate &amp; GitHub Actions</a><span>Explore repeatable infrastructure changes in a scaffold.</span></li>
+      </ul>
+    </details>
+  </div>
+</section>

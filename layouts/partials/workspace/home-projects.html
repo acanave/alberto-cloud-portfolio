@@ -1,0 +1,61 @@
+{{ $workwindow := .Site.GetPage "/projects/workwindow" }}
+{{ $openclaw := .Site.GetPage "/projects/openclaw" }}
+{{ $hosting := .Site.GetPage "/projects/portfolio-hosting" }}
+{{ $lab := .Site.GetPage "/projects/aws-lambda-access-control-lab" }}
+
+<section class="chapter home-projects" id="projects" aria-labelledby="projects-title">
+  <header class="home-section-head">
+    <h2 id="projects-title">Selected <em>work</em></h2>
+  </header>
+  <section aria-labelledby="personal-tools-title">
+    <h3 class="home-tools-title" id="personal-tools-title">Tools I built for myself</h3>
+    <article class="home-flagship" id="workwindow" aria-labelledby="workwindow-title">
+      <div class="home-feature-copy">
+        <p class="label">Planning application</p>
+        <h4 id="workwindow-title">{{ $workwindow.Title }}</h4>
+        <p>I built WorkWindow to see when my work is due and when I actually have time to do it. It puts deadlines, calendar bookings, and task status in one workspace.</p>
+        <ul class="home-project-stack" role="list" aria-label="WorkWindow technologies"><li>React / Vite</li><li>Supabase</li><li>Postgres</li></ul>
+        <a class="text-link" href="{{ $workwindow.RelPermalink }}">Read the WorkWindow case study</a>
+      </div>
+      {{ partial "workspace/workwindow-image.html" (dict "view" "dashboard") }}
+    </article>
+
+    <article class="home-flagship home-flagship-platform" id="openclaw" aria-labelledby="openclaw-title">
+      <div class="home-feature-copy">
+        <p class="label">AWS platform</p>
+        <h4 id="openclaw-title">OpenClaw on AWS</h4>
+        <p>I set up OpenClaw on AWS to run two private Telegram assistants. One helps me research jobs and keep up with follow-ups. The other drafts task changes for me to review in WorkWindow.</p>
+        <ul class="home-project-stack" role="list" aria-label="OpenClaw technologies"><li>CloudFormation</li><li>EC2 / Linux</li><li>Docker</li></ul>
+        <a class="text-link" href="{{ $openclaw.RelPermalink }}">Read the OpenClaw case study</a>
+      </div>
+      <figure class="home-assistant-map">
+        <figcaption>One gateway, two workflows</figcaption>
+        <div class="home-map-gateway"><strong>OpenClaw gateway</strong><span>Docker on EC2</span></div>
+        <ul class="home-map-branches" role="list">
+          <li id="job-applying-aid">
+            <a href="{{ $openclaw.RelPermalink }}#job-applying-aid">Job Applying Aid</a>
+            <span>Research, drafts &amp; follow-ups</span>
+          </li>
+          <li>
+            <a href="{{ $openclaw.RelPermalink }}#workwindow-assistant">WorkWindow assistant</a>
+            <span>Planning &amp; task proposals</span>
+          </li>
+        </ul>
+      </figure>
+    </article>
+  </section>
+
+  <div class="home-secondary">
+    <section id="hosting" aria-labelledby="hosting-title">
+      <h3 id="hosting-title">Portfolio infrastructure</h3>
+      <a href="{{ $hosting.RelPermalink }}">How this site is built and hosted</a>
+      <p>A Hugo build on Amplify serves static files from the GitHub source, with Route 53 for the custom domain.</p>
+    </section>
+    <section id="lab" aria-labelledby="lab-title">
+      <h3 id="lab-title">Technical labs &amp; prototypes</h3>
+      <a href="{{ $lab.RelPermalink }}">AWS Lambda access control lab</a>
+      <p>Three ways to expose the same function and enforce access.</p>
+      <p id="terraform-scaffold"><strong>Terraform &amp; CI/CD scaffold.</strong> A prototype for provisioning ECS Fargate with modular Terraform and validating changes with GitHub Actions.</p>
+    </section>
+  </div>
+</section>
