@@ -5,3 +5,14 @@ public/
 resources/
 
 _backup/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx

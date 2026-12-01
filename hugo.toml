@@ -223,13 +223,6 @@ url = "https://cs.lpi.org/caf/Xamman/certification/verify/LPI000582935/rdybfh68t
 enable = true
 title = "Projects"
 
-[[params.projects.items]]
-title = "ECS Fargate Terraform + CI/CD Scaffold"
-content = "Technical summary: modular Terraform provisions the network, IAM, and ECS Fargate layers for a containerized workload, while GitHub Actions validates infrastructure changes before release to keep deployments repeatable and lower-risk."
-image = "/images/projects/ecs-fargate-terraform-ci-cd.png"
-badges = ["ECS Fargate", "Terraform", "GitHub Actions", "IAM"]
-url = "/projects/ecs-fargate-terraform/"
-
 [params.contact]
 enable = true
 title = "Contact"
