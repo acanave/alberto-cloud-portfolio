@@ -1,8 +1,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }} · Professional Portfolio{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
-<meta name="description" content="{{ .Description | default .Site.Params.description }}">
+{{ $title := cond .IsHome (printf "%s · Professional Portfolio" .Site.Title) (printf "%s · %s" .Title .Site.Title) }}
+{{ $description := .Description | default .Site.Params.description }}
+{{ $portrait := "images/alberto-teal-headshot.jpg" | absURL }}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ .Site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $description }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $portrait }}">
+<meta property="og:image:alt" content="Portrait of {{ .Site.Title }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $description }}">
+<meta name="twitter:image" content="{{ $portrait }}">
+<meta name="twitter:image:alt" content="Portrait of {{ .Site.Title }}">
 <link rel="icon" href="{{ .Site.Params.favicon | strings.TrimPrefix "/" | relURL }}">
 {{ $style := resources.Get "css/engineering-workspace.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $style.RelPermalink }}" integrity="{{ $style.Data.Integrity }}">
