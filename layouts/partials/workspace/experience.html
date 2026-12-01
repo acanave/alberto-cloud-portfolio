@@ -1,12 +1,38 @@
+{{ $isResume := eq .Layout "workspace-resume" }}
 <ol class="career-list">
   {{ range .Site.Params.experience.items }}
     {{ $company := .company }}
     {{ range .jobs }}
       <li>
-        <p class="career-period">{{ .date }}</p>
+        <p class="career-period">{{ if $isResume }}{{ .rolePeriod | default .date }}{{ else }}{{ .date }}{{ end }}</p>
         <div>
           <h3>{{ .name }} <span>{{ $company }}</span></h3>
-          <p>{{ .profileSummary }}</p>
+          <p{{ if $isResume }} class="resume-web-only"{{ end }}>{{ .profileSummary }}</p>
+          {{ with .serviceContext }}<p{{ if $isResume }} class="resume-web-only"{{ end }}>{{ . }}</p>{{ end }}
+          {{ if $isResume }}
+            {{ with .content }}<div class="resume-role-bullets resume-print-only">{{ . | markdownify }}</div>{{ end }}
+          {{ else }}
+            {{ with .progression }}<p>{{ . }}</p>{{ end }}
+            {{ $evidenceAnchor := .evidenceAnchor }}
+            {{ with .evidence }}
+              <dl class="career-evidence"{{ with $evidenceAnchor }} id="{{ . }}"{{ end }}>
+                {{ range . }}
+                  <div><dt>{{ .title }}</dt><dd>{{ .description }}</dd></div>
+                {{ end }}
+              </dl>
+            {{ end }}
+          {{ end }}
+        </div>
+      </li>
+    {{ end }}
+  {{ end }}
+  {{ if $isResume }}
+    {{ range .Site.Params.workspace.resumeExperience }}
+      <li class="career-additional">
+        <p class="career-period resume-web-only">{{ .period }}</p>
+        <div>
+          <h3>{{ .name }} <span>{{ .organization }}</span></h3>
+          <p>{{ .summary }}</p>
         </div>
       </li>
     {{ end }}

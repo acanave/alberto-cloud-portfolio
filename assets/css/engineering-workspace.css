@@ -94,18 +94,18 @@ img { display: block; width: 100%; height: auto }
 .practice dd { margin: .3rem 0 0; color: var(--muted); font-size: .94rem }
 
 .career-list, .credential-list, .education-list { list-style: none; margin: 0; padding: 0 }
-.career-list li {
+.career-list > li {
   display: grid;
   grid-template-columns: minmax(8rem, .26fr) minmax(0, 1fr);
   gap: .4rem 1.35rem;
   padding-block: 15px;
 }
-.career-list li + li { border-top: 1px solid var(--line) }
-.career-list li:first-child { padding-top: 0 }
+.career-list > li + li { border-top: 1px solid var(--line) }
+.career-list > li:first-child { padding-top: 0 }
 .career-list h3 { margin-bottom: .5rem }
 .career-list h3 span { display: block; color: var(--violet); font-size: 1rem; font-weight: 550; margin-top: .2rem }
 .career-period { color: var(--muted); font: .82rem/1.5 var(--mono); padding-top: .2rem }
-.career-list li div p { color: var(--muted); max-width: 63ch }
+.career-list > li div p { color: var(--muted); max-width: 63ch }
 .profile-section .text-link { margin-top: .4rem }
 
 .section-intro { margin-bottom: 1.65rem }
@@ -137,7 +137,7 @@ img { display: block; width: 100%; height: auto }
 .other-work article > p:last-child { color: var(--muted); max-width: 51ch }
 
 .credentials { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem 8% }
-.credentials h2, .resume-experience h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: .6rem }
+.credentials h2, .resume-section h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: .6rem }
 .credential-list li, .education-list li { border-top: 1px solid var(--line); padding-block: .58rem }
 .credential-list li { display: grid; grid-template-columns: 33px minmax(0, 1fr); align-items: center; gap: .65rem }
 .credential-list img { height: 33px; object-fit: contain }
@@ -216,7 +216,14 @@ img { display: block; width: 100%; height: auto }
 .delivery p { color: var(--muted); margin-bottom: 0 }
 
 .resume .credentials { margin-top: 1.8rem }
-.resume-urls { display: none }
+.resume-urls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .75rem;
+  color: var(--lime);
+  font-size: .92rem;
+}
 .print-button {
   margin-top: .7rem;
   color: var(--lime);
@@ -240,7 +247,7 @@ img { display: block; width: 100%; height: auto }
   .portrait img { aspect-ratio: 1.23 }
   .practice { grid-template-columns: minmax(0, 1fr); gap: .65rem }
   .practice div { padding-top: .45rem }
-  .career-list li { grid-template-columns: minmax(0, 1fr) }
+  .career-list > li { grid-template-columns: minmax(0, 1fr) }
   .text-feature { gap: .3rem }
   .system-map { grid-template-columns: minmax(0, 1fr); gap: 1rem }
   .system-map figcaption { margin: 0 }
@@ -260,17 +267,270 @@ img { display: block; width: 100%; height: auto }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 @media print {
-  .resume { color-scheme: light; background: white; color: #171717; font-size: 10pt; line-height: 1.35 }
+  .resume { color-scheme: light; background: white; color: #171717; font-size: 10pt; line-height: 1.29 }
   .resume .shell { width: 100%; padding: 0; border: 0 }
-  .resume .mast, .resume .closing, .resume .print-button { display: none }
-  .resume .resume-urls { display: block; font-size: 8pt; color: #333; overflow-wrap: anywhere }
-  .resume .label, .resume .career-period, .resume .career-list h3 span, .resume .career-list li p, .resume .credentials p { color: #333 }
+  .resume .mast, .resume .closing, .resume .print-button, .resume .resume-web-only { display: none }
+  .resume .resume-urls { margin-top: 4pt; color: #333; font-size: 8pt; gap: 2pt 9pt; overflow-wrap: anywhere }
+  .resume .label, .resume .career-period, .resume .career-list h3 span, .resume .career-list > li p, .resume .credentials p { color: #333 }
   .resume .article-header { margin-bottom: 14px }
   .resume .article-header h1 { font-size: 28pt; margin-block: 7pt }
   .resume .standfirst, .resume h3 { font-size: 11pt }
-  .resume h2 { font-size: 16pt }
-  .resume .career-list li { grid-template-columns: 1fr 4fr; padding-block: 7px; break-inside: avoid }
-  .resume .credentials { grid-template-columns: 1.4fr 1fr; margin-top: 14px }
+  .resume h2 { font-size: 14pt }
+  .resume .career-list > li { grid-template-columns: 1fr 4fr; padding-block: 7px; break-inside: avoid }
+  .resume .credentials { grid-template-columns: 1.7fr 1fr }
   .resume .credential-list li { grid-template-columns: minmax(0, 1fr) }
   .resume .credential-list img { display: none }
+}
+
+.career-list > li div > p + p {
+  margin-top: .65rem;
+}
+
+.career-evidence {
+  display: grid;
+  gap: .65rem;
+  margin: .85rem 0 0;
+  scroll-margin-top: 1.25rem;
+}
+
+.career-evidence dt {
+  font-weight: 680;
+}
+
+.career-evidence dd {
+  margin: .15rem 0 0;
+  color: var(--muted);
+}
+
+.resume-section + .resume-section {
+  margin-top: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.resume .article-header > p:not(.label) {
+  max-width: 67ch;
+}
+
+.resume-skill-list,
+.resume-project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6%;
+  margin: 0;
+}
+
+.resume-skill-list > div,
+.resume-project-list > div {
+  border-top: 1px solid var(--line);
+  padding-block: .6rem;
+}
+
+.resume-skill-list dt,
+.resume-project-list dt {
+  font-weight: 680;
+}
+
+.resume-skill-list dd,
+.resume-project-list dd {
+  margin: .15rem 0 0;
+  color: var(--muted);
+}
+
+.resume-project-list a {
+  color: var(--lime);
+}
+
+.resume-print-only {
+  display: none;
+}
+
+.resume-experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 1.25rem 6%;
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+  border-block: 1px solid var(--line);
+}
+
+.resume-experience > h2 {
+  margin: 0;
+  font: 680 clamp(2.1rem, 4.5vw, 4.3rem)/1.05 "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+
+.resume-experience .career-period {
+  color: #dab481;
+}
+
+.resume-experience .career-list h3 span {
+  color: #90c6ca;
+}
+
+.resume-role-bullets ul {
+  margin: .5rem 0 0;
+  padding-left: 1.2em;
+}
+
+.resume-role-bullets li + li {
+  margin-top: .3rem;
+}
+
+@media screen {
+  .resume {
+    --bg: #090e12;
+    --ink: #f1f2f3;
+    --muted: #bec6cb;
+    --line: #39484f;
+    --lime: #90c6ca;
+  }
+}
+
+@media (max-width: 900px) {
+  .resume-experience {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 730px) {
+  .resume-skill-list,
+  .resume-project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  .resume .article-header {
+    margin-bottom: 9pt;
+  }
+
+  .resume .article-header h1 {
+    margin-block: 4pt;
+  }
+
+  .resume h2 {
+    margin-bottom: 3pt;
+  }
+
+  .resume .article-header > p:not(.label),
+  .resume .career-list > li div p {
+    max-width: none;
+  }
+
+  .resume .resume-section + .resume-section {
+    margin-top: 8pt;
+  }
+
+  .resume .resume-experience {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .resume .resume-experience > h2 {
+    margin-bottom: 3pt;
+    font: 400 14pt/1.1 Georgia, serif;
+  }
+
+  .resume .resume-experience .career-period,
+  .resume .resume-experience .career-list h3 span {
+    color: #333;
+  }
+
+  .resume .career-list > li {
+    grid-template-columns: 1fr;
+    gap: 1pt;
+    padding-block: 0;
+  }
+
+  .resume .career-list > li h3 {
+    margin-bottom: 2pt;
+  }
+
+  .resume .career-list > li h3 span {
+    display: inline;
+    margin-left: .5em;
+  }
+
+  .resume-skill-list,
+  .resume-project-list {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .resume-skill-list > div,
+  .resume-project-list > div {
+    border: 0;
+    padding-block: 1pt;
+  }
+
+  .resume-skill-list dt,
+  .resume-project-list dt,
+  .resume-skill-list dd,
+  .resume-project-list dd {
+    display: inline;
+  }
+
+  .resume-skill-list dd,
+  .resume-project-list dd {
+    color: #333;
+  }
+
+  .resume-skill-list dd::before,
+  .resume-project-list dd::before {
+    content: " · ";
+  }
+
+  .resume-project-list a {
+    color: inherit;
+  }
+
+  .resume-role-bullets ul {
+    margin-top: 3pt;
+  }
+
+  .resume-role-bullets li + li {
+    margin-top: 1pt;
+  }
+
+  .resume .career-additional {
+    border: 0;
+    margin-top: 4pt;
+  }
+
+  .resume .career-additional h3,
+  .resume .career-additional div > p {
+    display: inline;
+    font-size: inherit;
+  }
+
+  .resume .career-additional div > p::before {
+    content: " · ";
+  }
+
+  .resume .resume-print-only {
+    display: block;
+  }
+
+  .resume .credentials {
+    gap: 0 4%;
+    margin-top: 8pt;
+  }
+
+  .resume .credentials p {
+    font-size: 9pt;
+  }
+
+  .resume .credential-list p {
+    display: inline;
+  }
+
+  .resume .credential-list p::before {
+    content: " · ";
+  }
+
+  .resume .credential-list li,
+  .resume .education-list li {
+    padding-block: 2pt;
+    break-inside: avoid;
+  }
 }

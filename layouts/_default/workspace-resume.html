@@ -7,14 +7,50 @@
   <header class="article-header">
     <p class="label">Résumé · Chicago area</p>
     <h1>{{ .Site.Title }}</h1>
-    <p class="standfirst">Platform engineering · Cloud infrastructure · DevOps</p>
-    <p>Systems engineering across Linux, identity, and hybrid operations, with hands-on AWS infrastructure, infrastructure as code, and delivery automation.</p>
-    <p class="resume-urls">{{ .Site.Params.workspace.github }} · {{ .Site.Params.footer.socialNetworks.linkedin }}</p>
+    <p class="standfirst">Systems Engineer Level 3</p>
+    <p>I support Windows Server, data center hardware, and business networks. My engineering projects span AWS infrastructure, Terraform, CI/CD, and workflow automation.</p>
+    <p class="resume-urls">
+      <a href="https://albertocanaveral.com/">albertocanaveral.com</a>
+      {{ with .Site.Params.workspace.github }}<a href="{{ . }}">{{ strings.TrimPrefix "https://" . }}</a>{{ end }}
+      {{ with .Site.Params.footer.socialNetworks.linkedin }}<a href="{{ . }}">{{ strings.TrimPrefix "https://www." . }}</a>{{ end }}
+    </p>
     <button type="button" class="print-button" id="print-resume">Print or save as PDF</button>
   </header>
-  <section class="resume-experience" aria-labelledby="resume-experience-title">
+
+  <section class="resume-section" aria-labelledby="resume-skills-title">
+    <h2 id="resume-skills-title">Technical skills</h2>
+    <dl class="resume-skill-list">
+      <div><dt>Systems &amp; networking</dt><dd>Windows Server, Linux, data center repairs, SonicWall, Active Directory, Entra ID, DNS and DHCP</dd></div>
+      <div><dt>AWS &amp; infrastructure as code</dt><dd>EC2, ECS/Fargate, VPC, IAM, Systems Manager, Terraform and CloudFormation</dd></div>
+      <div><dt>Delivery &amp; scripting</dt><dd>Git, GitHub Actions, CI/CD, OIDC, Python, Bash and PowerShell</dd></div>
+      <div><dt>Automation &amp; AI</dt><dd>ChatGPT, Codex, GitHub Copilot and agentic workflows with OpenClaw</dd></div>
+    </dl>
+  </section>
+
+  <section class="resume-section resume-experience" aria-labelledby="resume-experience-title">
     <h2 id="resume-experience-title">Experience</h2>
     {{ partial "workspace/experience.html" . }}
+  </section>
+
+  <section class="resume-section resume-projects" aria-labelledby="resume-projects-title">
+    <h2 id="resume-projects-title">Selected engineering projects</h2>
+    <dl class="resume-project-list">
+      {{ with .Site.GetPage "/projects/ecs-fargate-terraform" }}
+        <div><dt><a href="{{ .RelPermalink }}">ECS/Fargate with Terraform</a></dt><dd>Deployed and tested a private container workload with GitHub Actions checks, OIDC, and deployment review.</dd></div>
+      {{ end }}
+      {{ with .Site.GetPage "/projects/secure-private-app-access" }}
+        <div><dt><a href="{{ .RelPermalink }}">Secure Private App Access</a></dt><dd>Configured a private EC2 host with Systems Manager access and VPC Flow Logs.</dd></div>
+      {{ end }}
+      {{ with .Site.GetPage "/projects/openclaw" }}
+        <div><dt><a href="{{ .RelPermalink }}">OpenClaw on AWS</a></dt><dd>Set up scoped Telegram assistants for research and planning, with human approval for task changes.</dd></div>
+      {{ end }}
+      {{ with .Site.GetPage "/projects/workwindow" }}
+        <div><dt><a href="{{ .RelPermalink }}">WorkWindow</a></dt><dd>Built a React planning app with Supabase and revision-checked saves to protect work when edits conflict.</dd></div>
+      {{ end }}
+      {{ with .Site.GetPage "/projects/aws-lambda-access-control-lab" }}
+        <div class="resume-web-only"><dt><a href="{{ .RelPermalink }}">AWS Lambda Access Control Lab</a></dt><dd>Compared three ways to expose a Node.js function and where each approach enforces access.</dd></div>
+      {{ end }}
+    </dl>
   </section>
   {{ partial "workspace/credentials.html" . }}
 </main>

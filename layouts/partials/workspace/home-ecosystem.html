@@ -2,6 +2,8 @@
 {{ $openclaw := .Site.GetPage "/projects/openclaw" }}
 {{ $hosting := .Site.GetPage "/projects/portfolio-hosting" }}
 {{ $lab := .Site.GetPage "/projects/aws-lambda-access-control-lab" }}
+{{ $ecs := .Site.GetPage "/projects/ecs-fargate-terraform" }}
+{{ $privateAccess := .Site.GetPage "/projects/secure-private-app-access" }}
 
 <section class="chapter home-ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
   <header class="home-section-head">
@@ -25,7 +27,7 @@
     <article class="home-release">
       <div class="home-release-heading">
         <h3><a href="{{ $openclaw.RelPermalink }}">OpenClaw on AWS</a></h3>
-        <p>A private home for two Telegram assistants that help me plan work and manage my job search.</p>
+        <p>A private AWS platform for two AI assistants that help me plan work and manage my job search through Telegram.</p>
       </div>
       <ol class="home-flow" role="list" aria-label="OpenClaw release">
         <li>Pinned Docker image</li>
@@ -56,32 +58,51 @@
   </header>
   <div class="home-tech-list">
     <details open>
-      <summary>Cloud &amp; systems operations</summary>
+      <summary>Systems support &amp; troubleshooting</summary>
       <ul>
-        <li><a href="{{ $openclaw.RelPermalink }}#aws-infrastructure-and-runtime">EC2, CloudFormation, Linux &amp; Docker</a><span>Provision the host and run the OpenClaw gateway.</span></li>
-        <li><a href="{{ $openclaw.RelPermalink }}#maintenance-and-release">IAM &amp; MFA</a><span>Control administrative access during host maintenance.</span></li>
+        <li><a href="#systems-support">Windows Server, data center hardware &amp; connectivity</a><span>Perform data center hardware repairs, validate systems after service, and troubleshoot network connectivity.</span></li>
+        <li><a href="#experience">SonicWall firewalls</a><span>Service firewalls in customer business networks.</span></li>
+        <li><a href="#experience">IT lifecycle projects</a><span>Support equipment refreshes and deployments, and validate systems after changes.</span></li>
+        <li><a href="#experience">Healthcare &amp; VIP support</a><span>Support sites with HIPAA requirements and provide white-glove service to VIP customers.</span></li>
+        <li><a href="#experience">Microsoft identity &amp; endpoint support</a><span>Active Directory, Entra ID, and Intune in customer-support contexts.</span></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Cloud infrastructure &amp; access</summary>
+      <ul>
+        <li><a href="{{ $openclaw.RelPermalink }}#aws-infrastructure-and-runtime">EC2, CloudFormation, Linux &amp; Docker</a><span>Define the host infrastructure and run the OpenClaw gateway.</span></li>
+        <li><a href="{{ $privateAccess.RelPermalink }}#private-host-access">VPCs, security groups &amp; Systems Manager</a><span>Reach a private EC2 host and send network flow metadata to CloudWatch Logs.</span></li>
+        <li><a href="{{ $lab.RelPermalink }}#architecture-progression">Lambda, API Gateway &amp; IAM</a><span>Compare where serverless access controls are enforced.</span></li>
+      </ul>
+    </details>
+    <details>
+      <summary>Infrastructure as code &amp; delivery</summary>
+      <ul>
+        <li><a href="{{ $ecs.RelPermalink }}#infrastructure-changes">Terraform, ECS/Fargate, GitHub Actions &amp; OIDC</a><span>Track changes in Git, validate them in CI, and review the plan before applying it to AWS.</span></li>
+        <li><a href="{{ $hosting.RelPermalink }}#source-to-site">Hugo, Amplify &amp; Route 53</a><span>Build, serve, and route this static portfolio.</span></li>
       </ul>
     </details>
     <details>
       <summary>Application development &amp; data</summary>
       <ul>
         <li><a href="{{ $workwindow.RelPermalink }}#technical-snapshot">React, Vite &amp; Vercel</a><span>Build and host the planning workspace.</span></li>
-        <li><a href="{{ $workwindow.RelPermalink }}#optional-cloud-sync">Supabase &amp; Postgres</a><span>Authenticate users and check workspace revisions before saving.</span></li>
+        <li><a href="{{ $workwindow.RelPermalink }}#optional-cloud-sync">Supabase &amp; PostgreSQL</a><span>Authenticate users and check workspace revisions before saving.</span></li>
       </ul>
     </details>
     <details>
-      <summary>Delivery &amp; workflow automation</summary>
+      <summary>Work planning &amp; delivery methods</summary>
       <ul>
-        <li><a href="{{ $workwindow.RelPermalink }}#technical-snapshot">GitHub Actions</a><span>Run automated checks for WorkWindow.</span></li>
-        <li><a href="{{ $openclaw.RelPermalink }}#job-applying-aid">Telegram &amp; Google Workspace</a><span>Review alerts and drafts and track confirmed applications.</span></li>
-        <li><a href="{{ $hosting.RelPermalink }}#source-to-site">Hugo, Amplify &amp; Route 53</a><span>Build, serve, and route this static portfolio.</span></li>
+        <li><strong>Agile &amp; Scrum</strong><span>Iterative planning and delivery practices.</span></li>
+        <li><a href="{{ $workwindow.RelPermalink }}#core-capabilities">Kanban</a><span>Visualize work from backlog to done on the WorkWindow board.</span></li>
       </ul>
     </details>
-    <details>
-      <summary>Technical labs</summary>
+    <details id="automation-ai">
+      <summary>Scripting, automation &amp; AI</summary>
       <ul>
-        <li><a href="{{ $lab.RelPermalink }}#architecture-progression">Lambda, API Gateway &amp; IAM</a><span>Compare where access controls are enforced.</span></li>
-        <li><a href="#terraform-scaffold">Terraform, ECS Fargate &amp; GitHub Actions</a><span>Explore repeatable infrastructure changes in a scaffold.</span></li>
+        <li><strong>Bash &amp; PowerShell</strong><span>Troubleshoot systems and assist with remote support.</span></li>
+        <li><strong>Python</strong><span>Test, process data, and build small applications.</span></li>
+        <li><strong>ChatGPT, Codex &amp; GitHub Copilot</strong><span>I use ChatGPT and Codex for planning and development, and have used GitHub Copilot for coding assistance.</span></li>
+        <li><a href="{{ $openclaw.RelPermalink }}#the-platform-problem">Agentic AI with OpenClaw</a><span>Use scoped assistants in Telegram for research, Google Workspace drafts, and planning. I review drafts and approve proposed task changes in WorkWindow.</span></li>
       </ul>
     </details>
   </div>

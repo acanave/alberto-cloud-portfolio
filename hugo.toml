@@ -17,6 +17,18 @@ copyright = "Alberto D Canaveral"
 github = "https://github.com/acanave"
 repository = "https://github.com/acanave/alberto-cloud-portfolio"
 
+[[params.workspace.resumeExperience]]
+name = "Cloud Engineer"
+organization = "CloudFracture · Mentorship"
+period = "Project work"
+summary = "Developed AWS infrastructure skills in a mentor-guided project group. My independent projects apply those skills to Terraform provisioning and CI/CD."
+
+[[params.workspace.resumeExperience]]
+name = "IT Systems Administrator"
+organization = "A&R Realty · Website operations"
+period = "Business IT"
+summary = "Maintain the business website and use AWS Lambda to handle website updates."
+
 [params.theme]
 defaultTheme = "light"
 
@@ -97,13 +109,17 @@ title = "Core skills"
 items = [
   "AWS: IAM, ECS/Fargate, EC2, S3, VPC",
   "Terraform & CloudFormation",
-  "GitHub Actions & CI/CD",
+  "Git, GitHub Actions & CI/CD",
+  "Agile, Scrum & Kanban",
   "Least-Privilege IAM, OIDC & MFA",
-  "Linux hardening, patching & remediation",
-  "Hybrid infrastructure, DNS, DHCP & VPN",
-  "Python, PowerShell & shell scripting",
-  "Architecture diagrams, SOPs & C4 documentation",
-  "LLM tooling: Bedrock, Copilot, ChatGPT & Codex",
+  "Windows Server customer support & Linux project operations",
+  "Data center hardware repair & post-repair validation",
+  "IT lifecycle projects & white-glove VIP support",
+  "Customer support in healthcare environments with HIPAA requirements",
+  "Business networks, SonicWall firewall servicing, DNS, DHCP & VPN",
+  "Python testing & data processing; Bash and PowerShell troubleshooting",
+  "Architecture diagrams, technical handoffs & operational documentation",
+  "OpenClaw, ChatGPT, Codex & GitHub Copilot",
 ]
 
 [params.experience]
@@ -111,50 +127,26 @@ enable = true
 title = "Experience"
 
 [[params.experience.items]]
-company = "Agilant Solutions, Inc."
+company = "TOGA Technology (formerly Agilant)"
 companyUrl = "#"
 
 [[params.experience.items.jobs]]
-name = "System Engineer"
-profileSummary = "Operate hybrid infrastructure across Linux, networking, and identity. Investigate recurring incidents, lead controlled migrations and remediation, and document patching, recovery, and support procedures."
-date = "Oct 2023 - Present"
+name = "Systems Engineer Level 3"
+date = "Employer tenure · Nov 2023–present"
+profileSummary = "Support customer Windows Server environments, perform data center hardware repairs, service SonicWall firewalls, and troubleshoot workstations and network connectivity. I validate changes onsite and document results for the teams taking over."
+serviceContext = "Support IT lifecycle projects, including equipment refreshes, deployments, and post-change validation. Provide white-glove service to VIP customers and support healthcare sites with HIPAA requirements."
+progression = "Progressed from contact-center analyst to lead, then moved into systems engineering around November 2025."
+rolePeriod = "Systems engineering"
+evidenceAnchor = "systems-support"
+evidence = [
+  { title = "Server repair and validation", description = "Replaced a server motherboard, confirmed it passed startup checks, and verified the remote team could reach it to finish configuration." },
+  { title = "Connectivity investigation", description = "Compared proxy and VPN paths with the network team, checked how the application behaved, and restored the original settings when alternatives performed worse." },
+]
 content = """
-- Ran hybrid infrastructure across servers, networking, Linux, and identity services with an emphasis on secure, repeatable platform operations.
-- Applied least-privilege access, MFA, and policy standards to strengthen governance and reduce risk across user and infrastructure access.
-- Investigated authentication, network, and system incidents at the root-cause level, then introduced preventive fixes to reduce recurring failures.
-- Led refresh, remediation, migration, and rebuild efforts through controlled change management to keep production systems stable.
-- Hardened Linux systems and patch workflows against CIS Controls, NIST guidance, and ISO 27001 expectations while improving audit readiness.
-- Created architecture diagrams, SOPs, and SharePoint-backed Copilot knowledge workflows to make support more consistent and scalable.
-"""
-
-[[params.experience.items]]
-company = "CloudFracture"
-companyUrl = "#"
-
-[[params.experience.items.jobs]]
-name = "Cloud Engineer - Independent Contractor"
-profileSummary = "Build reusable AWS infrastructure for networking, compute, and access. Set up GitHub Actions workflows for Terraform with short-lived AWS access through OIDC, and automate account setup with CloudFormation and Control Tower."
-date = "Apr 2023 - Present"
-content = """
-- Built GitHub Actions pipelines to lint, plan, review, and deploy Terraform across multi-account AWS environments.
-- Used OIDC-based role assumption and environment approvals to strengthen release security and reduce manual deployment effort.
-- Provisioned AWS infrastructure across IAM, EC2, S3, networking, and account baselines using reusable Terraform modules and standardized templates.
-- Enforced Git-based change management with branches, pull requests, reviews, and deployment gates to improve traceability and reduce drift.
-- Implemented landing zone automation with AWS Control Tower and CloudFormation to speed account onboarding and baseline governance.
-"""
-
-[[params.experience.items]]
-company = "A&R Realty"
-companyUrl = "#"
-
-[[params.experience.items.jobs]]
-name = "IT Systems Administrator"
-profileSummary = "Managed identity, endpoints, and cloud access for a small business. Standardized onboarding and offboarding, applied MFA and patching baselines, and wrote recovery runbooks."
-date = "Mar 2021 - Apr 2023"
-content = """
-- Administered secure small-business IT across identity, endpoints, and cloud application access with consistent onboarding and offboarding workflows.
-- Implemented MFA, baseline device provisioning, patching, and access policies to strengthen authentication and reduce recurring support effort.
-- Wrote runbooks, onboarding checklists, and recovery SOPs that improved reliability and shortened common resolution paths.
+- Support Windows Server and repair data center hardware. Verify startup and remote access before handing systems back to client IT.
+- Support IT lifecycle projects, including workstation refreshes and deployments. Validate equipment onsite and document what changed.
+- Service SonicWall firewalls and troubleshoot network and application connectivity with customer IT and remote teams.
+- Provide white-glove VIP support and work in healthcare environments with HIPAA requirements.
 """
 
 [params.education]
@@ -173,7 +165,7 @@ Built a professional foundation in client relationships, sales, and real estate 
 name = "Professional Background"
 
 [[params.education.items]]
-title = "Business Administration Studies"
+title = "Business Administration coursework"
 formalEducation = true
 date = "2005 - 2006"
 content = """
@@ -236,21 +228,7 @@ title = "ECS Fargate Terraform + CI/CD Scaffold"
 content = "Technical summary: modular Terraform provisions the network, IAM, and ECS Fargate layers for a containerized workload, while GitHub Actions validates infrastructure changes before release to keep deployments repeatable and lower-risk."
 image = "/images/projects/ecs-fargate-terraform-ci-cd.png"
 badges = ["ECS Fargate", "Terraform", "GitHub Actions", "IAM"]
-status = "coming soon"
-
-[[params.projects.items]]
-title = "AWS Landing Zone Automation"
-content = "Technical summary: Control Tower and CloudFormation automate account vending, baseline IAM roles, and foundational networking guardrails so new AWS environments can be onboarded with consistent controls and less manual setup."
-image = "/images/projects/aws-control-tower-automation.png"
-badges = ["AWS Control Tower", "CloudFormation", "IAM", "Networking"]
-status = "coming soon"
-
-[[params.projects.items]]
-title = "Hybrid Platform Hardening"
-content = "Technical summary: hardening work focused on Linux patching, remediation workflow design, least-privilege access, MFA, and support-ready SOPs to improve resilience across hybrid infrastructure and day-2 operations."
-image = "/images/projects/hybrid-platform-hardening.png"
-badges = ["Linux", "Security Hardening", "MFA", "Operations"]
-status = "coming soon"
+url = "/projects/ecs-fargate-terraform/"
 
 [params.contact]
 enable = true

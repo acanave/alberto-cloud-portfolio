@@ -1,0 +1,8 @@
+<figure class="case-save-flow">
+  <figcaption>{{ .Get 0 }}</figcaption>
+  <ol class="case-flow" role="list">
+    {{ range after 1 .Params }}
+      <li>{{ . }}</li>
+    {{ end }}
+  </ol>
+</figure>

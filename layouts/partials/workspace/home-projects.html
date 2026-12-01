@@ -2,6 +2,8 @@
 {{ $openclaw := .Site.GetPage "/projects/openclaw" }}
 {{ $hosting := .Site.GetPage "/projects/portfolio-hosting" }}
 {{ $lab := .Site.GetPage "/projects/aws-lambda-access-control-lab" }}
+{{ $ecs := .Site.GetPage "/projects/ecs-fargate-terraform" }}
+{{ $privateAccess := .Site.GetPage "/projects/secure-private-app-access" }}
 
 <section class="chapter home-projects" id="projects" aria-labelledby="projects-title">
   <header class="home-section-head">
@@ -52,10 +54,11 @@
       <p>A Hugo build on Amplify serves static files from the GitHub source, with Route 53 for the custom domain.</p>
     </section>
     <section id="lab" aria-labelledby="lab-title">
-      <h3 id="lab-title">Technical labs &amp; prototypes</h3>
+      <h3 id="lab-title">Cloud infrastructure projects</h3>
       <a href="{{ $lab.RelPermalink }}">AWS Lambda access control lab</a>
       <p>Three ways to expose the same function and enforce access.</p>
-      <p id="terraform-scaffold"><strong>Terraform &amp; CI/CD scaffold.</strong> A prototype for provisioning ECS Fargate with modular Terraform and validating changes with GitHub Actions.</p>
+      <p id="terraform-scaffold"><a href="{{ $ecs.RelPermalink }}">ECS/Fargate with Terraform</a><br>Deployed and tested a private container workload with reviewable infrastructure changes.</p>
+      <p><a href="{{ $privateAccess.RelPermalink }}">Secure Private App Access</a><br>Configured a private EC2 host with Systems Manager access and VPC Flow Logs.</p>
     </section>
   </div>
 </section>
